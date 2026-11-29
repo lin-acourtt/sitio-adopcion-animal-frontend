@@ -1,6 +1,13 @@
 import axios from 'axios';
 
+import { getToken, clearToken } from './session.js';
+
 const baseURL = import.meta.env.VITE_API_BASE_URL;
+
+/* Encabezado con el token, necesario en las peticiones protegidas */
+const authConfig = () => ({
+    headers: { Authorization: `Bearer ${getToken()}` },
+});
 
 const handleError = (error) => {
     // Si no hubo respuesta (servidor caído, CORS, etc.) error.response no existe
@@ -13,8 +20,40 @@ const handleError = (error) => {
                          data?.error ||
                          error.message ||
                          "Ha ocurrido un error en el consumo de la API";
-    throw new Error(errorMessage);
+    const apiError = new Error(errorMessage);
+    apiError.status = error.response?.status;
+    throw apiError;
 }
+
+/* Errores de peticiones protegidas: si el token ya no sirve (401), volver al login */
+const handleProtectedError = (error) => {
+    if (error.response?.status === 401) {
+        clearToken();
+        window.location.assign("/login");
+    }
+    handleError(error);
+}
+
+export const authAPI = {
+
+    login: async(username, password) => {
+        try {
+            const response = await axios.post(`${baseURL}/admin/login`, { username, password });
+            return response.data;
+        } catch (error) {
+            handleError(error);
+        }
+    },
+
+    getCurrentAdmin: async() => {
+        try {
+            const response = await axios.get(`${baseURL}/admin/me`, authConfig());
+            return response.data;
+        } catch (error) {
+            handleError(error);
+        }
+    },
+};
 
 export const animalAPI = {
 
@@ -38,28 +77,28 @@ export const animalAPI = {
 
     createAnimal: async(animalData) => {
         try {
-            const response = await axios.post(`${baseURL}/animal/add`, animalData);
+            const response = await axios.post(`${baseURL}/animal/add`, animalData, authConfig());
             return response.data;
         } catch (error) {
-            handleError(error);
+            handleProtectedError(error);
         }
     },
 
     updateAnimal: async(animalID, animalData) => {
         try {
-            const response = await axios.put(`${baseURL}/animal/${animalID}`, animalData);
+            const response = await axios.put(`${baseURL}/animal/${animalID}`, animalData, authConfig());
             return response.data;
         } catch (error) {
-            handleError(error);
+            handleProtectedError(error);
         }
     },
 
     deleteAnimal: async(animalID) => {
         try {
-            const response = await axios.delete(`${baseURL}/animal/${animalID}`);
+            const response = await axios.delete(`${baseURL}/animal/${animalID}`, authConfig());
             return response.data;
         } catch (error) {
-            handleError(error);
+            handleProtectedError(error);
         }
     },
 };

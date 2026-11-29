@@ -16,6 +16,8 @@ import AdminPage from './components/admin-page/AdminPage.jsx'
 import AdminEditAnimalPage from './components/admin-edit-animal-page/AdminEditAnimalPage.jsx'
 import AdminAgregarMascota from './components/admin-add-animal-page/AdminAgregarMascota.jsx'
 
+import ProtectedRoute from './components/others/ProtectedRoute.jsx'
+
 import { BrowserRouter, Routes, Route } from "react-router";
 
 function App() {
@@ -30,9 +32,13 @@ function App() {
           <Route path="/donacion" element={<DonationPage />} />
           <Route path="/sobre-nosotros" element={<AboutUsPage />} />
           <Route path="/login" element={<AdminLoginPage />} />
-          <Route path="/admin-mascotas" element={<AdminPage />} />
-          <Route path="/admin-mascotas/editar/:id" element={<AdminEditAnimalPage />} />
-          <Route path="/admin-mascotas/agregar" element={<AdminAgregarMascota />} />
+
+          {/* Rutas protegidas: solo para administradores con sesión iniciada */}
+          <Route element={<ProtectedRoute />}>
+            <Route path="/admin-mascotas" element={<AdminPage />} />
+            <Route path="/admin-mascotas/editar/:id" element={<AdminEditAnimalPage />} />
+            <Route path="/admin-mascotas/agregar" element={<AdminAgregarMascota />} />
+          </Route>
         </Routes>
       </BrowserRouter>
     </>
