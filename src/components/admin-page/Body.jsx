@@ -29,6 +29,30 @@ const Body = () => {
         getAnimalsFunc();
     }, []); // ← Runs once on mount
 
+    const [deletingID, setDeletingID] = React.useState(null);
+    const [deleteError, setDeleteError] = React.useState(null);
+
+    {/* Eliminar mascota (DELETE) */}
+    const handleDelete = async(animal) => {
+        const confirmed = window.confirm(
+            `¿Seguro que quieres eliminar a ${animal.name}? También se borrarán sus fotos y solicitudes de adopción. Esta acción no se puede deshacer.`
+        );
+        if (!confirmed) return;
+
+        setDeletingID(animal.id);
+        setDeleteError(null);
+        try {
+            await animalAPI.deleteAnimal(animal.id);
+            /* Quitamos la mascota de la tabla sin recargar la página */
+            setAnimalData((prev) => prev.filter((item) => item.id !== animal.id));
+        } catch (error) {
+            console.error("Error deleting animal:", error);
+            setDeleteError(`No se pudo eliminar a ${animal.name}: ${error.message}`);
+        } finally {
+            setDeletingID(null);
+        }
+    };
+
     
  
     return (
@@ -53,7 +77,13 @@ const Body = () => {
                         url="/admin-mascotas/agregar/"
                     />
 
-                    {isAnimalDataLoaded ? (
+                    {deleteError && (
+                        <p role="alert" className="text-red-500 bg-red-50 px-4 py-2 rounded-xl">
+                            {deleteError}
+                        </p>
+                    )}
+
+                    {isAnimalDataLoaded && animalData.length > 0 ? (
                         <div className="flex flex-col gap-4 m-5 ">
                             <div className="flex flex-row justify-between bg-sky-600 text-white text-xl font-bold py-2 px-4 rounded-md">
                                 <span className="w-1/4 text-center">Nombre</span>
@@ -81,7 +111,12 @@ const Body = () => {
                                         <Link to={`/admin-mascotas/editar/${animal.id}`}><button title="Editar" className="cursor-pointer text-white py-1 px-3 rounded-md hover:bg-green-200 transition duration-300 mr-2">
                                             ✏️
                                         </button></Link>
-                                        <button title="Eliminar" className="cursor-pointer text-white py-1 px-3 rounded-md hover:bg-red-200 transition duration-300">
+                                        <button
+                                            type="button"
+                                            title="Eliminar"
+                                            onClick={() => handleDelete(animal)}
+                                            disabled={deletingID !== null}
+                                            className="cursor-pointer text-white py-1 px-3 rounded-md hover:bg-red-200 transition duration-300 disabled:opacity-50 disabled:cursor-not-allowed">
                                             ❌
                                         </button>
                                     </span>
