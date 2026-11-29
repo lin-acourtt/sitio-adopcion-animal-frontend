@@ -14,7 +14,7 @@ import NotFoundPage from './components/notfound-page/NotFoundPage.jsx'
 import AdminLoginPage from './components/admin-login-page/AdminLoginPage.jsx'
 import AdminPage from './components/admin-page/AdminPage.jsx'
 import AdminEditAnimalPage from './components/admin-edit-animal-page/AdminEditAnimalPage.jsx'
-
+import AdminAgregarMascota from './components/admin-add-animal-page/AdminAgregarMascota.jsx'
 
 import { BrowserRouter, Routes, Route } from "react-router";
 
@@ -31,7 +31,8 @@ function App() {
           <Route path="/sobre-nosotros" element={<AboutUsPage />} />
           <Route path="/login" element={<AdminLoginPage />} />
           <Route path="/admin-mascotas" element={<AdminPage />} />
-          <Route path="/editar-mascota/:id" element={<AdminEditAnimalPage />} />
+          <Route path="/admin-mascotas/editar/:id" element={<AdminEditAnimalPage />} />
+          <Route path="/admin-mascotas/agregar" element={<AdminAgregarMascota />} />
         </Routes>
       </BrowserRouter>
     </>

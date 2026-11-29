@@ -15,7 +15,8 @@ const AdminEditAnimalPage = () => {
         <>
             <div className="flex min-h-screen flex-col caret-transparent">
                 <HeaderAdmin />
-                <Body animalID={id} />
+                {/* key: si cambia el ID, el Body se reinicia con la nueva mascota */}
+                <Body key={id} animalID={id} />
                 
                 <Footer />
 

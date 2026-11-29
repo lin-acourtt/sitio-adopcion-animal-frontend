@@ -28,6 +28,8 @@ const Body = () => {
     React.useEffect(() => {
         getAnimalsFunc();
     }, []); // ← Runs once on mount
+
+    
  
     return (
         <>
@@ -48,7 +50,7 @@ const Body = () => {
                     <Button_Redirect 
                         className="bg-bg-blue1 max-w-60 text-white py-2 px-4 rounded-md hover:bg-bg-blue2 transition duration-300"
                         label="➕ Agregar Mascota"
-                        url="/admin/add-animal"
+                        url="/admin-mascotas/agregar/"
                     />
 
                     {isAnimalDataLoaded ? (
@@ -76,7 +78,7 @@ const Body = () => {
                                     
                                     </span>
                                     <span className="w-1/4 flex flex-row items-center justify-evenly text-center">
-                                        <Link to={`editar-mascota/${animal.id}`}><button title="Editar" className="cursor-pointer text-white py-1 px-3 rounded-md hover:bg-green-200 transition duration-300 mr-2">
+                                        <Link to={`/admin-mascotas/editar/${animal.id}`}><button title="Editar" className="cursor-pointer text-white py-1 px-3 rounded-md hover:bg-green-200 transition duration-300 mr-2">
                                             ✏️
                                         </button></Link>
                                         <button title="Eliminar" className="cursor-pointer text-white py-1 px-3 rounded-md hover:bg-red-200 transition duration-300">
