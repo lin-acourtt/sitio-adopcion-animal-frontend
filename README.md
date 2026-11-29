@@ -41,6 +41,30 @@ Se ha creado esta rama a partir de la principal (`main`) con el propósito de im
 
 ---
 
+## Acceso al panel administrador 
+
+Se accede mediante la ruta:
+
+```/login```
+
+Las credenciales son:
+* Usuario: myadmin
+* Contraseña: myadmin
+
+Una vez ingresada las credenciales, se puede ingresar a las siguiente rutas:
+
+```/admin-mascotas```
+Lista de todas las mascotas, con la opción de crear mascota nueva, editar o eliminar una mascota.
+
+```/admin-mascotas/editar/:id```
+Página dedicada a editar la información de una mascota ya existente.
+
+```/admin-mascotas/agregar```
+Página dedicada a crear una nueva mascota para publicar. 
+
+
+---
+
 ## 📝 Historial de Commits Realizados
 
 A continuación se detallan los commits registrados en la rama `panel_admin_animales_y_solicitudes`:
