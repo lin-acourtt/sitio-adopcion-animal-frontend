@@ -11,6 +11,11 @@ import DonationPage from './components/donation-page/DonationPage.jsx'
 import AboutUsPage from './components/aboutus-page/AboutUsPage.jsx'
 import NotFoundPage from './components/notfound-page/NotFoundPage.jsx'
 
+import AdminLoginPage from './components/admin-login-page/AdminLoginPage.jsx'
+import AdminPage from './components/admin-page/AdminPage.jsx'
+import AdminEditAnimalPage from './components/admin-edit-animal-page/AdminEditAnimalPage.jsx'
+
+
 import { BrowserRouter, Routes, Route } from "react-router";
 
 function App() {
@@ -24,6 +29,9 @@ function App() {
           <Route path="/perfil/:id" element={<AnimalProfilePage />} />
           <Route path="/donacion" element={<DonationPage />} />
           <Route path="/sobre-nosotros" element={<AboutUsPage />} />
+          <Route path="/login" element={<AdminLoginPage />} />
+          <Route path="/admin-mascotas" element={<AdminPage />} />
+          <Route path="/editar-mascota/:id" element={<AdminEditAnimalPage />} />
         </Routes>
       </BrowserRouter>
     </>
