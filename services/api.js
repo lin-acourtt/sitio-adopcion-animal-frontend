@@ -1,7 +1,7 @@
 import axios from 'axios';
 
-const baseURL = import.meta.env.VITE_API_BASE_URL;
-
+//const baseURL = import.meta.env.VITE_API_BASE_URL;
+const baseURL = "http://localhost:8000";
 const handleError = (error) => {
     const errorMessage = error.response.data.detail ||
                          error.response.data.error  ||
@@ -14,6 +14,7 @@ export const animalAPI = {
 
     getAllAnimals: async() => {
         try {
+            console.log(`${baseURL}/animal/`);
             const response = await axios.get(`${baseURL}/animal/`);
             //condicional por si el endpoint devuelve un array directamente o un objeto con la propiedad results
             if (Array.isArray(response.data)) {
