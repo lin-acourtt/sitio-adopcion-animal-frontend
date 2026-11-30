@@ -4,6 +4,8 @@ import { animalAPI } from '../../../services/api.js'
 
 import AdoptionFormModal from "./AdoptionFormModal";
 
+import ShareWhatsAppButton from "./ShareWhatsAppButton.jsx";
+
 import WarningBanner from "../../components/others/WarningBanner.jsx";
 
 const Body = ({animalID}) => {
@@ -91,6 +93,13 @@ const Body = ({animalID}) => {
                     className={`bg-teal-400 text-custom-text-color px-4 py-2 rounded  ${animalData?.is_available ? " cursor-pointer hover:bg-bg-pink1 hover:bg-pink-primary hover:text-white hover:font-bold transition duration-300" : "opacity-50 cursor-not-allowed"}`}>
                         Adoptar a {animalData?.name}
                     </button>
+
+                    {/* Compartir mascota: solo cuando ya cargó su información */}
+                    {animalData && (
+                        <div className="mt-3">
+                            <ShareWhatsAppButton animal={animalData} />
+                        </div>
+                    )}
                                     
                     <AdoptionFormModal 
                         isOpen={formOpen} // Agrega un log para verificar el estado
