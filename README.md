@@ -62,6 +62,19 @@ Página dedicada a editar la información de una mascota ya existente.
 ```/admin-mascotas/agregar```
 Página dedicada a crear una nueva mascota para publicar. 
 
+---
+
+## 📖 Historia de Usuario HU-02:
+
+- **Autor / Responsable:** Lindsey Jennifer Acourtt Tolosa
+- **Rama:** `panel_admin_animales_y_solicitudes`
+- **Descripción:**
+  > *"Como visitante o posible adoptante me gustaría ver un botón "Compartir" en el perfil del animal en WhatsApp para poder compartirlo fácilmente con mi familia o amigos que puedan estar interesados en adoptarlo."*
+
+### Criterios de aceptación cumplidos:
+- Debe haber un botón visible "Compartir en WhatsApp" en la página del perfil del animal.
+- Al hacer clic se abre WhatsApp con un mensaje ya prellenado que contendrá el nombre del animal junto con su enlace.
+- No interfiere en absoluto con el proceso regular de adopción y no muestra ningún error aun cuando se cancele el compartir en WhatsApp.
 
 ---
 
