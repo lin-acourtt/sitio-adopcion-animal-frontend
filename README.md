@@ -88,6 +88,7 @@ A continuación se detallan los commits registrados en la rama `panel_admin_anim
 | `384aaa3` | 2026-11-29 | `Funciones de Agregar y Actualizar Mascotas actualizadas` | Creación del formulario compartido `AnimalForm` con validaciones y vista previa de la foto, página para agregar mascotas y edición funcional con opción de eliminar. Se añadieron `createAnimal`, `updateAnimal` y `deleteAnimal` en `services/api.js`, se mejoró el manejo de errores y se organizaron las rutas bajo `/admin-mascotas`. |
 | `4701a2d` | 2026-11-29 | `Función Eliminar mascota` | Activación del botón de eliminar en la tabla de mascotas, con confirmación previa, actualización de la lista sin recargar la página, bloqueo de los botones durante el borrado y mensaje de error si la operación falla. |
 | `3f67ae4` | 2026-11-29 | `Protección de rutas de admin` | Inicio de sesión conectado a la API, almacenamiento del token en `localStorage`, componente `ProtectedRoute` para restringir las rutas de administración, envío del token en las peticiones protegidas, redirección al login cuando la sesión no es válida y funcionamiento del botón **Cerrar Sesión**. |
+| `fd5ecf1` | 2026-11-29 | `Funcionalidad Compartir mascota por whatsapp` | Creación del componente `ShareWhatsAppButton`, que genera un enlace de WhatsApp con un mensaje prellenado con el nombre de la mascota y el link de su perfil, e integración del botón en el `Body` de `AnimalProfilePage`. Permite elegir el destinatario tanto en computador como en celular. |
 
 ---
 
