@@ -7,7 +7,7 @@ Se creó la rama independiente `animales_favoritos` a partir de la rama principa
 
 ---
 
-## 📖 Historia de Usuario Implementada
+## 📖 Historia de Usuario Implementada HU-04
 
 - **Autor / Responsable:** Elkin Dainover Jiménez Gómez
 - **Rama:** `animales_favoritos`
