@@ -37,8 +37,22 @@ Se ha creado esta rama a partir de la principal (`main`) con el propósito de im
 - Al iniciar sesión, en la lista de animales, además de encontrar el botón de edición, también encontrará un botón de eliminación.
 - Al comienzo de la lista debe haber un botón de agregar mascota.
 - Al seleccionar el botón de agregar mascota, el usuario verá un formulario en donde debe rellenar los datos de la nueva mascota y guardar los cambios. 
-- También podrá eliminar una mascota desde la página de su propia edición. 
+- También podrá eliminar una mascota desde la página de su propia edición.
 
+---
+
+## 📖 Historia de Usuario HU-03:
+
+- **Autor / Responsable:** Lindsey Jennifer Acourtt Tolosa
+- **Rama:** `panel_admin_animales_y_solicitudes`
+- **Descripción:**
+  > *"Como visitante o posible adoptante me gustaría ver un botón "Compartir" en el perfil del animal en WhatsApp para poder compartirlo fácilmente con mi familia o amigos que puedan estar interesados en adoptarlo."*
+
+### Criterios de aceptación cumplidos:
+- Debe haber un botón visible "Compartir en WhatsApp" en la página del perfil del animal.
+- Al hacer clic se abre WhatsApp con un mensaje ya prellenado que contendrá el nombre del animal junto con su enlace.
+- No interfiere en absoluto con el proceso regular de adopción y no muestra ningún error aun cuando se cancele el compartir en WhatsApp.
+  
 ---
 
 ## Acceso al panel administrador 
