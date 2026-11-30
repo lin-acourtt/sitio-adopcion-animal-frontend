@@ -17,20 +17,25 @@ import AdminEditAnimalPage from './components/admin-edit-animal-page/AdminEditAn
 import AdminAgregarMascota from './components/admin-add-animal-page/AdminAgregarMascota.jsx'
 
 import ProtectedRoute from './components/others/ProtectedRoute.jsx'
+import FavoritesPage from './components/favorite-page/FavoritesPage.jsx'
+
+import { FavoritesProvider } from './components/favorite-page/FavoritesContext.jsx'
 
 import { BrowserRouter, Routes, Route } from "react-router";
 
 function App() {
-
-  return (
+  return(
     <>
-      <BrowserRouter>
-        <Routes>
-          <Route path="*" element={<NotFoundPage />} />
+      <FavoritesProvider>
+        <BrowserRouter>
+          <Routes>
+            <Route path="*" element={<NotFoundPage />} />
           <Route path="/" element={<AdoptionPage />} />
           <Route path="/perfil/:id" element={<AnimalProfilePage />} />
           <Route path="/donacion" element={<DonationPage />} />
           <Route path="/sobre-nosotros" element={<AboutUsPage />} />
+          <Route path="/favoritos" element={<FavoritesPage />} />
+
           <Route path="/login" element={<AdminLoginPage />} />
 
           {/* Rutas protegidas: solo para administradores con sesión iniciada */}
@@ -39,10 +44,13 @@ function App() {
             <Route path="/admin-mascotas/editar/:id" element={<AdminEditAnimalPage />} />
             <Route path="/admin-mascotas/agregar" element={<AdminAgregarMascota />} />
           </Route>
-        </Routes>
-      </BrowserRouter>
+
+          </Routes>
+        </BrowserRouter>
+      </FavoritesProvider>
     </>
   )
 }
+
 
 export default App
