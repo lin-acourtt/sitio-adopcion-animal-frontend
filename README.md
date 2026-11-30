@@ -64,7 +64,7 @@ Página dedicada a crear una nueva mascota para publicar.
 
 ---
 
-## 📖 Historia de Usuario HU-02:
+## 📖 Historia de Usuario HU-03:
 
 - **Autor / Responsable:** Lindsey Jennifer Acourtt Tolosa
 - **Rama:** `panel_admin_animales_y_solicitudes`
