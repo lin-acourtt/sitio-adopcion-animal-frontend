@@ -25,18 +25,6 @@ const Body = ({animalID}) => {
             console.error("Error fetching animal:", error);
         }
     };
-const handleShareWhatsApp = () => {
-        try {
-            const animalName = animalData?.name || "esta mascota";
-            const profileUrl = window.location.href;
-            const message = `¡Mira el perfil de ${animalName} en adopción! Conoce más aquí: ${profileUrl}`;
-            const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(message)}`;
-
-            window.open(whatsappUrl, "_blank", "noopener,noreferrer");
-        } catch {
-            // No mostrar errores si el usuario cancela o bloquea la ventana
-        }
-    };
 
     {/* Cargar datos de la mascota */}
     React.useEffect(() => {
@@ -97,19 +85,11 @@ const handleShareWhatsApp = () => {
                     <p className="text-gray-700 mb-2"><strong>Responsabilidades del adoptante:</strong> {animalData?.adopter_responsibilities ? animalData?.adopter_responsibilities : 'No especificado'}</p>
                     <p className="text-gray-700 mb-2"><strong>Disponible:</strong> {animalData?.is_available ? '¡¡¡ Sí !!!' : 'No todavía'}</p>
                 
-                <div className="text-center mt-6 flex flex-wrap justify-center gap-3">
+                <div className="text-center mt-6">
                     <button onClick={() => setFormOpen(true)}
                     disabled={!animalData?.is_available}
                     className={`bg-teal-400 text-custom-text-color px-4 py-2 rounded  ${animalData?.is_available ? " cursor-pointer hover:bg-bg-pink1 hover:bg-pink-primary hover:text-white hover:font-bold transition duration-300" : "opacity-50 cursor-not-allowed"}`}>
                         Adoptar a {animalData?.name}
-                    </button>
-
-                    <button
-                        type="button"
-                        onClick={handleShareWhatsApp}
-                        className="bg-emerald-600 text-white px-4 py-2 rounded font-medium cursor-pointer hover:bg-emerald-700 transition duration-300"
-                    >
-                        Compartir en WhatsApp
                     </button>
                                     
                     <AdoptionFormModal 

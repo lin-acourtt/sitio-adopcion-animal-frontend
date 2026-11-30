@@ -23,4 +23,3 @@ const Animal_Card = ({ imageSrc, altText, name, gender, age, ID, status = "Dispo
     </>
   );
 };
-export default Animal_Card;
