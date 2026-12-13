@@ -57,90 +57,77 @@ const Body = () => {
 
                 
 
-                <div className="flex justify-center items-start gap-6 my-8 px-4 w-full overflow-x-auto">
-                    <div className="flex flex-col items-center shrink-0">
-                        
-                        <div className="flex justify-center gap-3">
-                            <button
-                                className={`flex flex-col items-center justify-center w-24 h-24 rounded-full bg-white shadow-md hover:shadow-lg hover:scale-105 transition duration-300 border-2 ${filter === "all" ? "border-teal-400" : "border-transparent hover:border-teal-400"}`}
-                                onClick={() => setFilter("all")}
-                            >
-                                <span className="text-3xl">🐾</span>
-                                <span className="text-sm font-medium mt-1">Todos</span>
-                            </button>
+                <div className="grid grid-cols-3 gap-3 w-fit mx-auto my-8 px-4 sm:flex sm:flex-wrap sm:justify-center">
+                    <button
+                        type="button"
+                        className={`flex flex-col items-center justify-center w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-white shadow-md hover:shadow-lg hover:scale-105 transition duration-300 border-2 ${filter === "all" ? "border-teal-400" : "border-transparent hover:border-teal-400"}`}
+                        onClick={() => setFilter("all")}
+                    >
+                        <span className="text-3xl">🐾</span>
+                        <span className="text-sm font-medium mt-1">Todos</span>
+                    </button>
 
-                            <button
-                                className={`flex flex-col items-center justify-center w-24 h-24 rounded-full bg-white shadow-md hover:shadow-lg hover:scale-105 transition duration-300 border-2 ${filter === "dogs" ? "border-teal-400" : "border-transparent hover:border-teal-400"}`}
-                                onClick={() => setFilter("dogs")}
-                            >
-                                <span className="text-3xl">🐶</span>
-                                <span className="text-sm font-medium mt-1">Perros</span>
-                            </button>
+                    <button
+                        type="button"
+                        className={`flex flex-col items-center justify-center w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-white shadow-md hover:shadow-lg hover:scale-105 transition duration-300 border-2 ${filter === "dogs" ? "border-teal-400" : "border-transparent hover:border-teal-400"}`}
+                        onClick={() => setFilter("dogs")}
+                    >
+                        <span className="text-3xl">🐶</span>
+                        <span className="text-sm font-medium mt-1">Perros</span>
+                    </button>
 
-                            <button
-                                className={`flex flex-col items-center justify-center w-24 h-24 rounded-full bg-white shadow-md hover:shadow-lg hover:scale-105 transition duration-300 border-2 ${filter === "cats" ? "border-teal-400" : "border-transparent hover:border-teal-400"}`}
-                                onClick={() => setFilter("cats")}
-                            >
-                                <span className="text-3xl">🐱</span>
-                                <span className="text-sm font-medium mt-1">Gatos</span>
-                            </button>
-                        </div>
-                    </div>
+                    <button
+                        type="button"
+                        className={`flex flex-col items-center justify-center w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-white shadow-md hover:shadow-lg hover:scale-105 transition duration-300 border-2 ${filter === "cats" ? "border-teal-400" : "border-transparent hover:border-teal-400"}`}
+                        onClick={() => setFilter("cats")}
+                    >
+                        <span className="text-3xl">🐱</span>
+                        <span className="text-sm font-medium mt-1">Gatos</span>
+                    </button>
 
-                    <div className="flex flex-col items-center shrink-0">
-                       
-                        <div className="flex justify-center gap-3">
-                            <button
-                                type="button"
-                                onClick={() => setGenderFilter("male")}
-                                className={`flex flex-col items-center justify-center w-24 h-24 rounded-full bg-white shadow-md hover:shadow-lg hover:scale-105 transition duration-300 border-2 ${genderFilter === "male" ? "border-teal-400" : "border-transparent hover:border-teal-400"}`}
-                            >
-                                <span className="text-3xl">♂️</span>
-                                <span className="text-sm font-medium mt-1">Machos</span>
-                            </button>
+                    <button
+                        type="button"
+                        onClick={() => setGenderFilter("male")}
+                        className={`flex flex-col items-center justify-center w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-white shadow-md hover:shadow-lg hover:scale-105 transition duration-300 border-2 ${genderFilter === "male" ? "border-teal-400" : "border-transparent hover:border-teal-400"}`}
+                    >
+                        <span className="text-3xl">♂️</span>
+                        <span className="text-sm font-medium mt-1">Machos</span>
+                    </button>
 
-                            <button
-                                type="button"
-                                onClick={() => setGenderFilter("female")}
-                                className={`flex flex-col items-center justify-center w-24 h-24 rounded-full bg-white shadow-md hover:shadow-lg hover:scale-105 transition duration-300 border-2 ${genderFilter === "female" ? "border-teal-400" : "border-transparent hover:border-teal-400"}`}
-                            >
-                                <span className="text-3xl">♀️</span>
-                                <span className="text-sm font-medium mt-1">Hembras</span>
-                            </button>
-                        </div>
-                    </div>
+                    <button
+                        type="button"
+                        onClick={() => setGenderFilter("female")}
+                        className={`flex flex-col items-center justify-center w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-white shadow-md hover:shadow-lg hover:scale-105 transition duration-300 border-2 ${genderFilter === "female" ? "border-teal-400" : "border-transparent hover:border-teal-400"}`}
+                    >
+                        <span className="text-3xl">♀️</span>
+                        <span className="text-sm font-medium mt-1">Hembras</span>
+                    </button>
 
-                    <div className="flex flex-col items-center shrink-0">
-                       
-                        <input
-                            type="number"
-                            min="0"
-                            max="20"
-                            value={ageFilter !== "all" ? ageFilter : ""}
-                            onChange={(event) => {
-                                const value = event.target.value;
-                                setAgeFilter(value === "" ? "all" : value);
-                            }}
-                            className={`w-24 h-24 rounded-full bg-white shadow-md border-2 transition duration-300 text-center text-2xl font-bold outline-none ${ageFilter !== "all" ? "border-teal-400" : "border-transparent focus:border-teal-400"}`}
-                            placeholder="Edad"
-                            aria-label="Filtrar por edad en años"
-                        />
-                    </div>
+                    <input
+                        type="number"
+                        min="0"
+                        max="20"
+                        value={ageFilter !== "all" ? ageFilter : ""}
+                        onChange={(event) => {
+                            const value = event.target.value;
+                            setAgeFilter(value === "" ? "all" : value);
+                        }}
+                        className={`w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-white shadow-md border-2 transition duration-300 text-center text-2xl font-bold outline-none ${ageFilter !== "all" ? "border-teal-400" : "border-transparent focus:border-teal-400"}`}
+                        placeholder="Edad"
+                        aria-label="Filtrar por edad en años"
+                    />
 
                     {(genderFilter !== "all" || ageFilter !== "all") && (
-                        <div className="flex flex-col items-center shrink-0">
-                            <span className="mb-3 text-sm font-semibold text-transparent">Limpiar</span>
-                            <button
-                                type="button"
-                                onClick={() => {
-                                    setGenderFilter("all");
-                                    setAgeFilter("all");
-                                }}
-                                className="rounded-full bg-rose-100 w-24 h-24 px-3 font-medium text-rose-700 hover:bg-rose-200 hover:scale-105 transition"
-                            >
-                                Limpiar
-                            </button>
-                        </div>
+                        <button
+                            type="button"
+                            onClick={() => {
+                                setGenderFilter("all");
+                                setAgeFilter("all");
+                            }}
+                            className="col-start-2 w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-rose-100 font-medium text-rose-700 hover:bg-rose-200 hover:scale-105 transition"
+                        >
+                            Limpiar
+                        </button>
                     )}
                 </div>
 
